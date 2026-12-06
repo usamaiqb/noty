@@ -1,7 +1,8 @@
 # Privacy Policy
 
 **Noty**
-**Last updated: June 17, 2026**
+
+**Last updated: December 6, 2026**
 
 ## Overview
 
@@ -16,13 +17,20 @@ All of your notes are stored **locally on your device** in a private database. T
 App has **no network access** and does not transmit any data to any server or third
 party. There are no accounts, no cloud sync, and no backups to external services.
 
+### Backups you make yourself
+
+You can export your notes to a backup file and import it later. The App writes and reads
+that file only when you ask it to, at a location you pick with Android's file picker. Where
+the file goes from there is up to you.
+
 ### Permissions and why they are requested
 
 | Permission | Why it is requested |
 |---|---|
 | **Post Notifications** (Android 13+) | To display your notes as notifications in the status bar — the core function of the App. |
-| **Receive Boot Completed** | To restore your pinned notifications after the device restarts. |
-| **Foreground Service** / **Foreground Service Data Sync** | To keep the lightweight background service running so your notifications stay active. |
+| **Receive Boot Completed** | To restore your pinned notifications, and the times of scheduled notes, after the device restarts. |
+| **Foreground Service** / **Foreground Service (Special Use)** | To keep a lightweight background service running while at least one note is pinned, so your notifications stay active. |
+| **Schedule Exact Alarms** | To pin a scheduled note at the exact time you set. |
 
 The App requests **no** sensitive permissions — no location, camera, microphone,
 contacts, storage, or internet access.
