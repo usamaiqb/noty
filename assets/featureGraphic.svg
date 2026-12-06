@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="500" viewBox="0 0 1024 500">
+  <!--
+    Source of fastlane/metadata/android/en-US/images/featureGraphic.png.
+    Render with Chrome and flatten to RGB: Play rejects a feature graphic with alpha.
+    Colors are the app's light palette (ui/theme/Color.kt).
+  -->
+  <defs>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#3B6939" stop-opacity="0.16"/>
+      <stop offset="70%" stop-color="#3B6939" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="halo" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#3B6939" stop-opacity="0.20"/>
+      <stop offset="100%" stop-color="#3B6939" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="tileShadow" x="-30%" y="-30%" width="160%" height="170%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#191D17" flood-opacity="0.16"/>
+      <feDropShadow dx="0" dy="16" stdDeviation="20" flood-color="#191D17" flood-opacity="0.22"/>
+    </filter>
+  </defs>
+
+  <!-- Background: the app's surface. -->
+  <rect width="1024" height="500" fill="#F7FBF1"/>
+  <circle cx="40" cy="-20" r="210" fill="url(#glow)"/>
+  <circle cx="1084" cy="520" r="260" fill="url(#glow)" opacity="0.9"/>
+
+  <!-- Icon tile: the launcher background and foreground, from their 108-unit viewport. -->
+  <circle cx="300" cy="254" r="150" fill="url(#halo)"/>
+  <g filter="url(#tileShadow)">
+    <rect x="225" y="175" width="150" height="150" rx="40" fill="#000000"/>
+  </g>
+  <svg x="225" y="175" width="150" height="150" viewBox="18 18 72 72">
+    <path fill="#FFFFFF" d="M30,65L30,45L35,45L35,47C36,44.5 39,43 43,43C49,43 52,46 52,52L52,65L47,65L47,53C47,49 45,47 42,47C38.5,47 35,49.5 35,53L35,65Z"/>
+    <path fill="#FFFFFF" d="M57,45L62.5,45L68,59L73.5,45L79,45L69,70C67,75 64,77 59,77L57,77L57,73L59,73C62,73 63.5,72 64.5,69L65,68Z"/>
+  </svg>
+
+  <!-- Wordmark -->
+  <text x="413" y="262" font-family="'Segoe UI', 'Roboto', 'Helvetica Neue', sans-serif"
+        font-size="104" font-weight="700" letter-spacing="-2" fill="#191D17">Noty</text>
+  <text x="418" y="312" font-family="'Segoe UI', 'Roboto', 'Helvetica Neue', sans-serif"
+        font-size="28" fill="#424940">Notes in your notification shade<tspan fill="#3B6939">.</tspan></text>
+</svg>
