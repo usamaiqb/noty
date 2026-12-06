@@ -100,6 +100,8 @@
     <string name="settings_language_subtitle">Wähle die Sprache für Noty</string>
     <string name="settings_pin_default_title">Neue Notizen standardmäßig anheften</string>
     <string name="settings_pin_default_subtitle">Grundeinstellung ist ein Anheften der Notiz</string>
+    <string name="settings_quick_note_title">Beim Start neue Notiz öffnen</string>
+    <string name="settings_quick_note_subtitle">Direkt nach dem Öffnen losschreiben</string>
     <!-- Prefixes the version read off the installed package. Quoted so aapt keeps the
          trailing space; the shared rememberAppVersionLabel() concatenates rather than
          formatting, so the space has to live here. -->

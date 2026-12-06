@@ -121,7 +121,7 @@ fun NotyApp(
         }
     }
 
-    // Opens the add sheet when the Quick Settings tile launched us. Held in a
+    // Opens the new-note editor when the Quick Settings tile or quick note mode asks. Held in a
     // rememberUpdatedState because the effect restarts on pendingAddNote alone: capturing
     // the lambda directly would pin whichever instance existed when the effect last began.
     val consumeAddNote by rememberUpdatedState(onConsumeAddNote)

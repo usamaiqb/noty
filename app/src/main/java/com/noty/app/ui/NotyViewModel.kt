@@ -56,6 +56,7 @@ class NotyViewModel(application: Application) : AndroidViewModel(application) {
     val themeFlow = themeManager.themeFlow
     val dynamicColorsFlow = themeManager.dynamicColorsFlow
     val defaultPinFlow = themeManager.defaultPinFlow
+    val quickNoteOnLaunchFlow = themeManager.quickNoteOnLaunchFlow
 
     // The sheet closes as soon as Save is tapped, so a failure has to be reported
     // after the fact rather than inline.
@@ -179,6 +180,10 @@ class NotyViewModel(application: Application) : AndroidViewModel(application) {
 
     fun setDefaultPin(enabled: Boolean) = viewModelScope.launch {
         themeManager.setDefaultPin(enabled)
+    }
+
+    fun setQuickNoteOnLaunch(enabled: Boolean) = viewModelScope.launch {
+        themeManager.setQuickNoteOnLaunch(enabled)
     }
 }
 
