@@ -1,5 +1,6 @@
 package com.noty.app.ui
 
+import androidx.annotation.StringRes
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
@@ -111,13 +112,7 @@ fun NoteCard(
                             onPinClick()
                         }
                     },
-                    onLongClickLabel = stringResource(
-                        when {
-                            note.isScheduled -> R.string.cd_more_options
-                            note.isPinned -> R.string.cd_unpin_note
-                            else -> R.string.cd_pin_note
-                        }
-                    )
+                    onLongClickLabel = stringResource(longPressLabel(note))
                 )
                 .padding(horizontal = 16.dp, vertical = 12.dp)
         ) {
@@ -259,6 +254,14 @@ fun NoteCard(
             }
         }
     }
+}
+
+/** What long-pressing the card does, for TalkBack: it matches the card's onLongClick. */
+@StringRes
+private fun longPressLabel(note: Note): Int = when {
+    note.isScheduled -> R.string.cd_more_options
+    note.isPinned -> R.string.cd_unpin_note
+    else -> R.string.cd_pin_note
 }
 
 /** What a card's leading icon says about the note. */
