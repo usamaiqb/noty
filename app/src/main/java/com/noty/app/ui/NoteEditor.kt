@@ -70,6 +70,7 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.input.ImeAction
@@ -172,6 +173,7 @@ fun NoteEditor(
         errorIndicatorColor = Color.Transparent
     )
     val titleFocus = remember { FocusRequester() }
+    val keyboard = LocalSoftwareKeyboardController.current
 
     BackHandler(onBack = requestDismiss)
 
@@ -346,9 +348,13 @@ fun NoteEditor(
         }
     }
 
-    // A new note is for typing; an existing one opens for reading.
+    // A new note is for typing; an existing one opens for reading. Focus alone can leave the
+    // keyboard closed when the editor opens with the app (tile, quick note mode), so ask for it.
     LaunchedEffect(Unit) {
-        if (!isEditing) titleFocus.requestFocus()
+        if (!isEditing) {
+            titleFocus.requestFocus()
+            keyboard?.show()
+        }
     }
 
     if (showDiscardDialog) {

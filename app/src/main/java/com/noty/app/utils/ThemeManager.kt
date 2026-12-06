@@ -16,6 +16,7 @@ class ThemeManager(private val context: Context) {
         val THEME_KEY = stringPreferencesKey("theme_preference")
         val DYNAMIC_COLORS_KEY = booleanPreferencesKey("dynamic_colors")
         val DEFAULT_PIN_KEY = booleanPreferencesKey("default_pin_new_notes")
+        val QUICK_NOTE_ON_LAUNCH_KEY = booleanPreferencesKey("quick_note_on_launch")
     }
 
     enum class ThemeMode {
@@ -35,6 +36,11 @@ class ThemeManager(private val context: Context) {
         preferences[DEFAULT_PIN_KEY] ?: true
     }
 
+    /** Off by default: most launches are to read notes, and an update shouldn't change that. */
+    val quickNoteOnLaunchFlow: Flow<Boolean> = context.dataStore.data.map { preferences ->
+        preferences[QUICK_NOTE_ON_LAUNCH_KEY] ?: false
+    }
+
     suspend fun setTheme(mode: ThemeMode) {
         context.dataStore.edit { preferences ->
             preferences[THEME_KEY] = mode.name
@@ -50,6 +56,12 @@ class ThemeManager(private val context: Context) {
     suspend fun setDefaultPin(enabled: Boolean) {
         context.dataStore.edit { preferences ->
             preferences[DEFAULT_PIN_KEY] = enabled
+        }
+    }
+
+    suspend fun setQuickNoteOnLaunch(enabled: Boolean) {
+        context.dataStore.edit { preferences ->
+            preferences[QUICK_NOTE_ON_LAUNCH_KEY] = enabled
         }
     }
 }

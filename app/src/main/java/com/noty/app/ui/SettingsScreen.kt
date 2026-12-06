@@ -19,6 +19,7 @@ import androidx.compose.material.icons.automirrored.rounded.OpenInNew
 import androidx.compose.material.icons.rounded.BrightnessAuto
 import androidx.compose.material.icons.rounded.Code
 import androidx.compose.material.icons.rounded.DarkMode
+import androidx.compose.material.icons.rounded.EditNote
 import androidx.compose.material.icons.rounded.FileDownload
 import androidx.compose.material.icons.rounded.FileUpload
 import androidx.compose.material.icons.rounded.Language
@@ -77,6 +78,7 @@ fun SettingsScreen(
     val currentTheme by viewModel.themeFlow.collectAsStateWithLifecycle(ThemeManager.ThemeMode.SYSTEM)
     val dynamicColors by viewModel.dynamicColorsFlow.collectAsStateWithLifecycle(true)
     val defaultPin by viewModel.defaultPinFlow.collectAsStateWithLifecycle(true)
+    val quickNoteOnLaunch by viewModel.quickNoteOnLaunchFlow.collectAsStateWithLifecycle(false)
     val context = LocalContext.current
     val scrollBehavior = rememberExpressiveScrollBehavior()
 
@@ -178,7 +180,7 @@ fun SettingsScreen(
                 SectionHeader(stringResource(R.string.settings_section_notes))
                 SegmentedGroup {
                     SwitchSettingsRow(
-                        position = SegmentPosition.Single,
+                        position = SegmentPosition.First,
                         title = stringResource(R.string.settings_pin_default_title),
                         checked = defaultPin,
                         onCheckedChange = viewModel::setDefaultPin,
@@ -191,6 +193,14 @@ fun SettingsScreen(
                             }
                         ),
                         enabled = notificationsEnabled
+                    )
+                    SwitchSettingsRow(
+                        position = SegmentPosition.Last,
+                        title = stringResource(R.string.settings_quick_note_title),
+                        checked = quickNoteOnLaunch,
+                        onCheckedChange = viewModel::setQuickNoteOnLaunch,
+                        icon = Icons.Rounded.EditNote,
+                        subtitle = stringResource(R.string.settings_quick_note_subtitle)
                     )
                 }
             }
