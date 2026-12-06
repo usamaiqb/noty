@@ -1,6 +1,7 @@
 package com.noty.app.ui
 
 import android.Manifest
+import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.os.Build
@@ -18,6 +19,7 @@ import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.lifecycleScope
 import com.noty.app.ui.theme.NotyTheme
+import com.noty.app.utils.AppLanguage
 import com.noty.app.utils.QuickNoteTileService
 import com.noty.app.utils.ThemeManager
 import kotlinx.coroutines.flow.first
@@ -37,10 +39,17 @@ class MainActivity : ComponentActivity() {
     // into the editor doesn't flash the notes list first.
     private var launchSettled = true
 
+    override fun attachBaseContext(newBase: Context) {
+        super.attachBaseContext(newBase)
+        // The language picked in Settings, below Android 13. Android 13 and later apply it.
+        AppLanguage.overrideConfiguration(newBase)?.let(::applyOverrideConfiguration)
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         installSplashScreen().setKeepOnScreenCondition { !launchSettled }
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
+        AppLanguage.moveToSystem(this)
 
         val viewModel = ViewModelProvider(
             this,
@@ -50,6 +59,9 @@ class MainActivity : ComponentActivity() {
         val backupViewModel = ViewModelProvider(this)[BackupViewModel::class.java]
 
         checkNotificationPermission()
+        // Restores the notifications on app start. Also on each recreation: a language change
+        // recreates this Activity, but not the ViewModel or the notifications it posted.
+        viewModel.syncNotifications()
 
         if (intent?.action == QuickNoteTileService.ACTION_ADD_NOTE) {
             openNewNote = true

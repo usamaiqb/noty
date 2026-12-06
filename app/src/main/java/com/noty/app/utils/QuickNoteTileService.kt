@@ -69,12 +69,13 @@ class QuickNoteTileService : TileService() {
             // Set the icon
             icon = Icon.createWithResource(applicationContext, R.drawable.ic_tile_note)
 
-            // Set label
-            label = getString(R.string.tile_add_note)
+            // Set label, in the app's language
+            val localized = AppLanguage.localized(this@QuickNoteTileService)
+            label = localized.getString(R.string.tile_add_note)
 
             // Set subtitle for Android 10+ (API 29+)
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-                subtitle = getString(R.string.tile_subtitle)
+                subtitle = localized.getString(R.string.tile_subtitle)
             }
 
             // Update the tile

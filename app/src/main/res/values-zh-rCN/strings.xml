@@ -75,7 +75,8 @@
     <string name="settings_dynamic_color_title">使用动态取色</string>
     <string name="settings_dynamic_color_subtitle">根据壁纸为应用着色</string>
     <string name="settings_language_title">语言</string>
-    <string name="settings_language_subtitle">选择 Noty 使用的语言</string>
+    <string name="settings_language_system">跟随系统</string>
+    <string name="settings_option_selected">已选择</string>
     <string name="settings_pin_default_title">默认固定新便签</string>
     <string name="settings_pin_default_subtitle">新便签将默认固定，显示在通知栏</string>
     <string name="settings_quick_note_title">启动时新建便签</string>

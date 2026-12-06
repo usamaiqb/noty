@@ -23,6 +23,16 @@
     <issue id="MissingTranslation" severity="warning" />
 
     <!--
+      The in-app language picker changes the locale at runtime, which needs every
+      translation installed. app/build.gradle turns off language splits for that
+      (bundle.language.enableSplit), and the bundle's BundleConfig.pb confirms it, but
+      lint does not read the setting from this build script and warns anyway.
+    -->
+    <issue id="AppBundleLocaleChanges">
+        <ignore path="src/main/java/com/noty/app/utils/AppLanguage.kt" />
+    </issue>
+
+    <!--
       ACTION_REQUEST_SCHEDULE_EXACT_ALARM is an API 31 constant whose value is inlined
       at compile time. Safe here: its only caller is the reminder permission dialog,
       which cannot be reached below API 31. canScheduleExact() returns true on those
