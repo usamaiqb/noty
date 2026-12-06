@@ -30,10 +30,11 @@ class NotyService : Service() {
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
         val notificationHelper = NotificationHelper(applicationContext)
 
-        // Start as foreground service with a low-priority notification
+        // Start as foreground service with a low-priority notification, in the app's language.
+        val localized = AppLanguage.localized(this)
         val notification = notificationHelper.createBaseNotification(
-            getString(R.string.app_name),
-            getString(R.string.service_notification_text)
+            localized.getString(R.string.app_name),
+            localized.getString(R.string.service_notification_text)
         )
 
         // specialUse only exists from Android 14; older versions take the type from the manifest

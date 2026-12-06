@@ -97,7 +97,8 @@
     <string name="settings_dynamic_color_title">Dynamische Systemfarben verwenden</string>
     <string name="settings_dynamic_color_subtitle">Die Farben deinem Hintergrundbild anpassen</string>
     <string name="settings_language_title">Sprache</string>
-    <string name="settings_language_subtitle">Wähle die Sprache für Noty</string>
+    <string name="settings_language_system">Systemstandard</string>
+    <string name="settings_option_selected">Ausgewählt</string>
     <string name="settings_pin_default_title">Neue Notizen standardmäßig anheften</string>
     <string name="settings_pin_default_subtitle">Grundeinstellung ist ein Anheften der Notiz</string>
     <string name="settings_quick_note_title">Beim Start neue Notiz öffnen</string>

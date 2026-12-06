@@ -103,7 +103,8 @@
     <string name="settings_dynamic_color_title">Use dynamic colors</string>
     <string name="settings_dynamic_color_subtitle">Tint the app from your wallpaper</string>
     <string name="settings_language_title">Language</string>
-    <string name="settings_language_subtitle">Choose the language Noty uses</string>
+    <string name="settings_language_system">System default</string>
+    <string name="settings_option_selected">Selected</string>
     <string name="settings_pin_default_title">Pin new notes by default</string>
     <string name="settings_pin_default_subtitle">New notes start pinned as notifications</string>
     <string name="settings_quick_note_title">Open a new note on launch</string>
