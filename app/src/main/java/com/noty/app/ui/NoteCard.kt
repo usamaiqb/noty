@@ -98,14 +98,25 @@ fun NoteCard(
                         haptics.confirm()
                         onEditClick()
                     },
-                    // Long-press is the shortcut for Noty's main action. The ⋮ menu already
-                    // offers the same choices, and a second long-press reverses it.
+                    // Long-press is the shortcut for Noty's main action, and a second
+                    // long-press reverses it. Not on a scheduled note: pinning it drops the
+                    // time for good, so there it opens the ⋮ menu and leaves that to a
+                    // labelled choice.
                     onLongClick = {
-                        if (pinBlocked) haptics.reject() else haptics.toggle(on = !note.isPinned)
-                        onPinClick()
+                        if (note.isScheduled) {
+                            haptics.open()
+                            menuExpanded = true
+                        } else {
+                            if (pinBlocked) haptics.reject() else haptics.toggle(on = !note.isPinned)
+                            onPinClick()
+                        }
                     },
                     onLongClickLabel = stringResource(
-                        if (note.isPinned) R.string.cd_unpin_note else R.string.cd_pin_note
+                        when {
+                            note.isScheduled -> R.string.cd_more_options
+                            note.isPinned -> R.string.cd_unpin_note
+                            else -> R.string.cd_pin_note
+                        }
                     )
                 )
                 .padding(horizontal = 16.dp, vertical = 12.dp)

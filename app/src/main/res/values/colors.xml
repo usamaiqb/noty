@@ -14,9 +14,10 @@
     <color name="onSurface">#191D17</color>
 
     <!--
-      Splash background, on every API level. The primary tonal palette at tone 20 — dark
-      enough for ic_splash_foreground, which is a white "ny" and would disappear on any of
-      the surface colours above.
+      Splash: the app's own background, like every Android 12+ app, with the white "ny" on
+      the launcher icon's black circle. values-night swaps in the dark surface, so the
+      splash hands over to the first frame without a flash of colour.
     -->
-    <color name="splash_background">#00390A</color>
+    <color name="splash_background">#F7FBF1</color>
+    <color name="splash_icon_background">#000000</color>
 </resources>
