@@ -1,0 +1,5 @@
+• Pick the app's language in Settings, on every Android version
+• Option to open a new note when the app starts
+• Long-pressing a scheduled note no longer drops its time
+• Calmer splash screen that matches light and dark themes
+• Chinese and Czech translations improved
