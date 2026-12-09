@@ -4,7 +4,7 @@
 [versions]
 agp = "9.5.3"
 kotlin = "2.5.0"
-ksp = "2.3.13"
+ksp = "2.3.15"
 detekt = "1.23.8"
 easylauncher = "6.4.1"
 detektComposeRules = "0.6.10"
