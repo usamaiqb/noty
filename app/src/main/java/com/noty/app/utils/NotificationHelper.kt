@@ -6,6 +6,7 @@ import android.app.PendingIntent
 import android.content.Context
 import android.content.Intent
 import android.os.Build
+import androidx.annotation.StringRes
 import androidx.core.app.NotificationCompat
 import androidx.core.graphics.createBitmap
 import com.noty.app.R
@@ -55,10 +56,25 @@ class NotificationHelper(private val context: Context) {
         createNotificationChannel()
     }
 
+    /**
+     * Text in the app's language. Looked up on each use, not once: this helper can outlive a
+     * language change, in a ViewModel or the service.
+     */
+    private fun text(@StringRes id: Int): String = AppLanguage.localized(context).getString(id)
+
+    /**
+     * Renames the channels and re-posts each pinned note, after the app's language changed.
+     * Re-creating a channel with the same id renames it and keeps the user's settings.
+     */
+    fun repostInCurrentLanguage(notes: List<Note>) {
+        createNotificationChannel()
+        notes.filter { it.isPinned }.forEach { showNotification(it) }
+    }
+
     private fun createNotificationChannel() {
         // Channel for Notes
-        val name = context.getString(R.string.channel_notes_name)
-        val descriptionText = context.getString(R.string.channel_notes_description)
+        val name = text(R.string.channel_notes_name)
+        val descriptionText = text(R.string.channel_notes_description)
         val importance = NotificationManager.IMPORTANCE_DEFAULT
         val channel = NotificationChannel(CHANNEL_ID, name, importance).apply {
             description = descriptionText
@@ -66,8 +82,8 @@ class NotificationHelper(private val context: Context) {
         notificationManager.createNotificationChannel(channel)
 
         // Channel for Service (Minimized)
-        val serviceName = context.getString(R.string.channel_service_name)
-        val serviceDescription = context.getString(R.string.channel_service_description)
+        val serviceName = text(R.string.channel_service_name)
+        val serviceDescription = text(R.string.channel_service_description)
         val serviceImportance = NotificationManager.IMPORTANCE_MIN
         val serviceChannel = NotificationChannel(CHANNEL_ID_SERVICE, serviceName, serviceImportance).apply {
             description = serviceDescription
@@ -80,10 +96,10 @@ class NotificationHelper(private val context: Context) {
         // Re-creating a channel with the same id renames it and keeps the user's settings.
         val scheduledChannel = NotificationChannel(
             CHANNEL_ID_SCHEDULED,
-            context.getString(R.string.channel_scheduled_name),
+            text(R.string.channel_scheduled_name),
             NotificationManager.IMPORTANCE_HIGH
         ).apply {
-            description = context.getString(R.string.channel_scheduled_description)
+            description = text(R.string.channel_scheduled_description)
         }
         notificationManager.createNotificationChannel(scheduledChannel)
     }
@@ -128,13 +144,13 @@ class NotificationHelper(private val context: Context) {
         if (note.isPinned) {
             builder.addAction(
                 R.drawable.ic_unpin,
-                context.getString(R.string.action_unpin),
+                text(R.string.action_unpin),
                 unpinPendingIntent(note.id)
             )
         }
         builder.addAction(
             R.drawable.ic_delete,
-            context.getString(R.string.action_delete),
+            text(R.string.action_delete),
             deletePendingIntent(note.id)
         )
 

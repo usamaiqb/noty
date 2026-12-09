@@ -96,9 +96,12 @@
     <string name="settings_dynamic_color_title">Usar colores dinámicos</string>
     <string name="settings_dynamic_color_subtitle">Adapta los colores de la app a tu fondo de pantalla</string>
     <string name="settings_language_title">Idioma</string>
-    <string name="settings_language_subtitle">Elige el idioma de Noty</string>
+    <string name="settings_language_system">Predeterminado del sistema</string>
+    <string name="settings_option_selected">Seleccionado</string>
     <string name="settings_pin_default_title">Fijar notas nuevas de forma predeterminada</string>
     <string name="settings_pin_default_subtitle">Las notas nuevas se fijan como notificaciones</string>
+    <string name="settings_quick_note_title">Abrir una nota nueva al iniciar</string>
+    <string name="settings_quick_note_subtitle">Empieza a escribir en cuanto se abra la app</string>
     <!-- Prefixes the version read off the installed package. Quoted so aapt keeps the
          trailing space; the shared rememberAppVersionLabel() concatenates rather than
          formatting, so the space has to live here. -->

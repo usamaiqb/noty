@@ -1,0 +1,81 @@
+name: Pages
+
+# Deploys site/ to GitHub Pages, with the store icon, feature graphic and screenshots copied in,
+# and PRIVACY_POLICY.md converted into privacy.html.
+# Repository Settings → Pages → Source must be "GitHub Actions".
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - 'site/**'
+      - 'fastlane/metadata/android/en-US/images/**'
+      - 'PRIVACY_POLICY.md'
+      - '.github/workflows/pages.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+# Build and deploy are separate jobs. In one job, deploy-pages can look up the artifact before
+# the upload is visible, and fail with "No artifacts named github-pages".
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Assemble the site
+        run: |
+          IMAGES=fastlane/metadata/android/en-US/images
+          mkdir -p _site/screenshots
+          cp -r site/. _site/
+          cp "$IMAGES"/phoneScreenshots/*.png _site/screenshots/
+          cp "$IMAGES"/icon.png _site/icon.png
+          cp "$IMAGES"/featureGraphic.png _site/featureGraphic.png
+
+      # The runner's system Python does not allow pip installs, so use a virtual environment.
+      - name: Convert the privacy policy
+        run: |
+          python3 -m venv "$RUNNER_TEMP/venv"
+          "$RUNNER_TEMP/venv/bin/pip" install --quiet markdown==3.11.4
+          "$RUNNER_TEMP/venv/bin/python" - <<'PY'
+          import markdown, pathlib
+          page = pathlib.Path("_site/privacy.html")
+          marker = "<!-- PRIVACY_POLICY -->"
+          html = page.read_text(encoding="utf-8")
+          if marker not in html:
+              raise SystemExit(f"{page} has no {marker} marker")
+          # The permissions table needs the tables extension.
+          policy = markdown.markdown(
+              pathlib.Path("PRIVACY_POLICY.md").read_text(encoding="utf-8"), extensions=["tables"]
+          )
+          page.write_text(html.replace(marker, policy), encoding="utf-8")
+          PY
+
+      # The policy's address when Pages built the repository with Jekyll. The Play listing may
+      # link to it, so it keeps working as a copy of privacy.html, whose canonical link it carries.
+      - name: Keep the old privacy policy address
+        run: cp _site/privacy.html _site/PRIVACY_POLICY.html
+
+      - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
+
+      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-24.04
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

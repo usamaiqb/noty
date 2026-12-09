@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- surfaceDark, from ui/theme/Color.kt. See values/colors.xml. -->
+    <color name="splash_background">#10140F</color>
+</resources>
