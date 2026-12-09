@@ -1,3 +1,25 @@
+## [1.0.9] - 2026-12-09
+
+### Added
+- A language picker in Settings. The Language row lists "System default", then each translation named in its own language, on every Android version. Before, it showed only on Android 13 and later, and opened system settings. On Android 13 and later the choice stays in step with the system's per-app language setting. Pinned notifications are posted again after a language change so their text matches (#122)
+- "Open a new note on launch" under Settings > Notes, off by default. When on, a fresh start from the launcher opens the new-note editor. Rotation, returning from the background and notification taps leave the app where it was (#120)
+- A website with the privacy policy, deployed to GitHub Pages (#123)
+
+### Improved
+- More complete Simplified Chinese translation, covering the 1.0.8 strings (#124)
+- Reworded Czech scheduling strings, from TomawsCZ's review (#108)
+- The editor asks for the keyboard when it opens straight from the Quick Settings tile or quick note mode (#120)
+- Redrawn feature graphic with the "ny" launcher icon on the app's own surface color (#123)
+
+### Fixed
+- Long-pressing a scheduled note pinned it and silently dropped its scheduled time. It now opens the ⋮ menu. Other notes still pin and unpin (#121)
+- The splash screen uses the app background in light and dark, instead of a full-bleed green (#121)
+
+### Changed
+- Language splits are off in the app bundle, so a picked language is always installed (#122)
+- The privacy policy lists the foreground service as Special Use, adds the exact alarm permission, and explains backups you export yourself (#123)
+- Updated the Android Gradle Plugin to 9.5.3, Gradle to 9.9.3, KSP to 2.3.15, Kotlin and detekt compose rules (#111, #112, #117, #118, #119)
+
 ## [1.0.8] - 2026-11-27
 
 ### Added
