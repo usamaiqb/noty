@@ -15,6 +15,8 @@
     <string name="action_unpin">取消固定</string>
     <string name="action_open_settings">打开设置</string>
     <string name="action_not_now">之后再说</string>
+    <string name="action_discard">舍弃</string>
+    <string name="action_keep_editing">继续编辑</string>
 
     <!-- Note list -->
     <string name="home_new_note">新建便签</string>
@@ -40,44 +42,71 @@
     <string name="delete_dialog_title">删除这条便签？</string>
     <string name="delete_dialog_message">确定要删除“%1$s”吗？</string>
 
+    <!-- Closing the note sheet with unsaved changes -->
+    <string name="discard_dialog_title_new">舍弃这条便签？</string>
+    <string name="discard_dialog_title_edit">舍弃这次修改？</string>
+
     <!-- Scheduling: pin a note later -->
     <!-- The editor's Pin menu: when the note gets pinned, one choice of three -->
     <string name="pin_choice_off">不固定</string>
     <string name="pin_choice_now">立即固定</string>
-    <string name="pin_choice_later">稍后固定…</string>
+    <string name="pin_choice_later">稍后固定……</string>
     <string name="pin_choice_later_at">稍后固定 · %1$s</string>
-    <!-- A scheduled time, on the note card and in the editor -->
     <string name="schedule_today">今天 %1$s</string>
     <string name="schedule_tomorrow">明天 %1$s</string>
     <string name="cd_pin_options">固定选项</string>
     <string name="reminder_permission_title">允许闹钟和提醒</string>
-    <string name="schedule_permission_message">Noty 需要“闹钟和提醒”权限才能在设定的时间准时固定便签。没有该权限，Android 可能会延迟 10 分钟甚至更久，因此定时功能将保持关闭。</string>
+    <string name="schedule_permission_message">Noty 需要“闹钟和提醒”权限才能在设定的时间准时固定便签。没有该权限，Android 可能会把通知延迟 10 分钟甚至更久，因此定时功能将保持关闭。</string>
     <string name="reminder_time_dialog_title">设置时间</string>
     <string name="reminder_time_in_past">该时间已过，请选择更晚的时间。</string>
-
-    <!-- Settings -->
+    <!-- Notifications off: pinning can't work, so the app says so wherever it matters -->
     <string name="notifications_off_banner">通知权限已关闭，Noty 无法在通知栏显示便签</string>
     <string name="notifications_turn_on">开启</string>
     <string name="notifications_off_dialog_title">开启通知权限</string>
     <string name="notifications_off_dialog_message">Noty 使用通知权限将便签固定到通知栏。没有通知权限，便签无法固定。</string>
+
+    <!-- Messages for actions that didn't go through -->
     <string name="message_save_failed">无法保存便签</string>
     <string name="message_update_failed">无法更新便签</string>
     <string name="message_delete_failed">无法删除便签</string>
     <string name="message_schedule_needs_permission">便签已保存，但未设置定时：“闹钟和提醒”权限已关闭</string>
     <string name="message_schedule_time_passed">便签已保存，但未设置定时：所选时间已过</string>
+    <string name="message_export_failed">无法导出便签</string>
+    <string name="message_import_failed">无法导入该文件</string>
+    <string name="message_import_not_a_backup">该文件不是 Noty 的备份</string>
+    <string name="message_import_newer_version">该备份来自更新版本的 Noty，请更新应用后再导入</string>
+    <string name="message_import_nothing_new">没有可导入的内容：该备份中的便签都已存在</string>
+    <!-- Only the other quantity is used in Chinese-->
+    <plurals name="message_exported">
+        <item quantity="other">已导出 %d 条便签</item>
+    </plurals>
+    <plurals name="message_imported">
+        <item quantity="other">已导入 %d 条便签</item>
+    </plurals>
+
+
+    <!-- Settings -->
     <string name="settings_title">设置</string>
     <string name="settings_pin_default_needs_notifications">需要打开通知权限</string>
     <string name="settings_section_appearance">外观</string>
     <string name="settings_section_notes">便签</string>
     <string name="settings_section_about">关于</string>
+    <string name="settings_section_backup">备份</string>
+    <string name="settings_export_title">导出便签</string>
+    <string name="settings_export_subtitle">将所有便签导出到文件</string>
+    <string name="settings_import_title">导入便签</string>
+    <string name="settings_import_subtitle">从 Noty 备份中添加便签，已存在的便签会保留</string>
     <string name="settings_theme_title">主题</string>
     <string name="settings_theme_subtitle">整体界面风格</string>
     <string name="settings_dynamic_color_title">使用动态取色</string>
     <string name="settings_dynamic_color_subtitle">根据壁纸为应用着色</string>
     <string name="settings_language_title">语言</string>
-    <string name="settings_language_subtitle">选择 Noty 使用的语言</string>
+    <string name="settings_language_system">跟随系统</string>
+    <string name="settings_option_selected">已选择</string>
     <string name="settings_pin_default_title">默认固定新便签</string>
     <string name="settings_pin_default_subtitle">新便签将默认固定，显示在通知栏</string>
+    <string name="settings_quick_note_title">启动时新建便签</string>
+    <string name="settings_quick_note_subtitle">Noty 打开后即可开始输入</string>
     <!-- Prefixes the version read off the installed package. Quoted so aapt keeps the
          trailing space; the shared rememberAppVersionLabel() concatenates rather than
          formatting, so the space has to live here. -->
@@ -95,7 +124,7 @@
     <string name="channel_service_name">Noty 服务</string>
     <string name="channel_service_description">用于监控便签的后台服务</string>
     <string name="channel_scheduled_name">定时便签</string>
-    <string name="channel_scheduled_description">定时便签被固定时发出提醒</string>
+    <string name="channel_scheduled_description">定时便签被固定时发送提醒</string>
 
     <!-- Foreground service notification -->
     <string name="service_notification_text">正在显示便签</string>
@@ -108,6 +137,7 @@
     <string name="cd_search_notes">搜索便签</string>
     <string name="cd_settings">设置</string>
     <string name="cd_back">返回</string>
+    <string name="cd_close_editor">关闭</string>
     <string name="cd_close_search">关闭搜索</string>
     <string name="cd_clear_search">清除搜索</string>
     <string name="cd_more_options">更多选项</string>

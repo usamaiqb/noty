@@ -14,6 +14,7 @@ import com.noty.app.data.AppDatabase
 import com.noty.app.data.NotyRepository
 import com.noty.app.data.Note
 import com.noty.app.data.withPinWinning
+import com.noty.app.utils.AppLanguage
 import com.noty.app.utils.NotificationHelper
 import com.noty.app.utils.ReminderScheduler
 import com.noty.app.utils.ThemeManager
@@ -56,6 +57,7 @@ class NotyViewModel(application: Application) : AndroidViewModel(application) {
     val themeFlow = themeManager.themeFlow
     val dynamicColorsFlow = themeManager.dynamicColorsFlow
     val defaultPinFlow = themeManager.defaultPinFlow
+    val quickNoteOnLaunchFlow = themeManager.quickNoteOnLaunchFlow
 
     // The sheet closes as soon as Save is tapped, so a failure has to be reported
     // after the fact rather than inline.
@@ -66,9 +68,6 @@ class NotyViewModel(application: Application) : AndroidViewModel(application) {
     private var isServiceRunning = false
 
     init {
-        // Restore all notifications on app start
-        syncNotifications()
-
         // Manage background service lifecycle based on note existence
         // android:stopWithTask="false" in manifest ensures this stays alive after swipe
         viewModelScope.launch {
@@ -88,9 +87,27 @@ class NotyViewModel(application: Application) : AndroidViewModel(application) {
     }
 
 
-    /** Posts any pinned note whose notification is missing, e.g. after notifications are turned back on. */
+    /**
+     * Posts any pinned note whose notification is missing, e.g. after notifications are turned
+     * back on.
+     *
+     * After a language change, the app's own or the device's, it posts every one again instead:
+     * a posted notification keeps the text it was built with.
+     */
     fun syncNotifications() = viewModelScope.launch {
-        notificationHelper.syncNotifications(repository.getAllNotes().first())
+        val notes = repository.getAllNotes().first()
+        if (!AppLanguage.notificationLanguageChanged(getApplication())) {
+            notificationHelper.syncNotifications(notes)
+            return@launch
+        }
+        notificationHelper.repostInCurrentLanguage(notes)
+        // Starting the running service again re-posts its own notification, in the new language.
+        if (isServiceRunning) {
+            ContextCompat.startForegroundService(
+                getApplication(),
+                Intent(getApplication(), com.noty.app.utils.NotyService::class.java)
+            )
+        }
     }
 
     fun insert(newNote: Note) = viewModelScope.launch {
@@ -179,6 +196,10 @@ class NotyViewModel(application: Application) : AndroidViewModel(application) {
 
     fun setDefaultPin(enabled: Boolean) = viewModelScope.launch {
         themeManager.setDefaultPin(enabled)
+    }
+
+    fun setQuickNoteOnLaunch(enabled: Boolean) = viewModelScope.launch {
+        themeManager.setQuickNoteOnLaunch(enabled)
     }
 }
 

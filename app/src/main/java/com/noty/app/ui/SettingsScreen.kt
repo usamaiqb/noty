@@ -1,9 +1,7 @@
 package com.noty.app.ui
 
-import android.content.Intent
 import android.net.Uri
 import android.os.Build
-import android.provider.Settings
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Arrangement
@@ -15,10 +13,10 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.Notes
-import androidx.compose.material.icons.automirrored.rounded.OpenInNew
 import androidx.compose.material.icons.rounded.BrightnessAuto
 import androidx.compose.material.icons.rounded.Code
 import androidx.compose.material.icons.rounded.DarkMode
+import androidx.compose.material.icons.rounded.EditNote
 import androidx.compose.material.icons.rounded.FileDownload
 import androidx.compose.material.icons.rounded.FileUpload
 import androidx.compose.material.icons.rounded.Language
@@ -38,6 +36,7 @@ import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalContext
@@ -51,6 +50,7 @@ import com.noty.app.ui.expressive.AppIdentityRow
 import com.noty.app.ui.expressive.CollapsingLargeTopBar
 import com.noty.app.ui.expressive.ControlSettingsRow
 import com.noty.app.ui.expressive.ExternalLinkRow
+import com.noty.app.ui.expressive.PickerSettingsRow
 import com.noty.app.ui.expressive.SectionGap
 import com.noty.app.ui.expressive.SectionHeader
 import com.noty.app.ui.expressive.SegmentPosition
@@ -59,6 +59,7 @@ import com.noty.app.ui.expressive.SwitchSettingsRow
 import com.noty.app.ui.expressive.rememberAppVersionLabel
 import com.noty.app.ui.expressive.rememberExpressiveHaptics
 import com.noty.app.ui.expressive.rememberExpressiveScrollBehavior
+import com.noty.app.utils.AppLanguage
 import com.noty.app.utils.ThemeManager
 import java.time.LocalDate
 
@@ -77,7 +78,7 @@ fun SettingsScreen(
     val currentTheme by viewModel.themeFlow.collectAsStateWithLifecycle(ThemeManager.ThemeMode.SYSTEM)
     val dynamicColors by viewModel.dynamicColorsFlow.collectAsStateWithLifecycle(true)
     val defaultPin by viewModel.defaultPinFlow.collectAsStateWithLifecycle(true)
-    val context = LocalContext.current
+    val quickNoteOnLaunch by viewModel.quickNoteOnLaunchFlow.collectAsStateWithLifecycle(false)
     val scrollBehavior = rememberExpressiveScrollBehavior()
 
     Scaffold(
@@ -112,15 +113,9 @@ fun SettingsScreen(
             Column {
                 SectionHeader(stringResource(R.string.settings_section_appearance))
                 val supportsDynamicColors = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
-                // Below 13 there is no per-app language; the app follows the device locale.
-                val supportsAppLanguage = Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU
                 SegmentedGroup {
                     ControlSettingsRow(
-                        position = if (supportsDynamicColors) {
-                            SegmentPosition.First
-                        } else {
-                            SegmentPosition.Single
-                        },
+                        position = SegmentPosition.First,
                         title = stringResource(R.string.settings_theme_title),
                         icon = Icons.Rounded.Palette,
                         subtitle = stringResource(R.string.settings_theme_subtitle)
@@ -132,11 +127,7 @@ fun SettingsScreen(
                     }
                     if (supportsDynamicColors) {
                         SwitchSettingsRow(
-                            position = if (supportsAppLanguage) {
-                                SegmentPosition.Middle
-                            } else {
-                                SegmentPosition.Last
-                            },
+                            position = SegmentPosition.Middle,
                             title = stringResource(R.string.settings_dynamic_color_title),
                             checked = dynamicColors,
                             onCheckedChange = viewModel::setDynamicColors,
@@ -144,32 +135,7 @@ fun SettingsScreen(
                             subtitle = stringResource(R.string.settings_dynamic_color_subtitle)
                         )
                     }
-                    // 13+ implies 12+, so the dynamic colour row is always above this one.
-                    if (supportsAppLanguage) {
-                        ActionRow(
-                            position = SegmentPosition.Last,
-                            title = stringResource(R.string.settings_language_title),
-                            onClick = {
-                                context.startActivity(
-                                    Intent(
-                                        Settings.ACTION_APP_LOCALE_SETTINGS,
-                                        Uri.fromParts("package", context.packageName, null)
-                                    )
-                                )
-                            },
-                            icon = Icons.Rounded.Language,
-                            subtitle = stringResource(R.string.settings_language_subtitle),
-                            trailing = {
-                                // Opens system settings, so it gets the leaves-the-app glyph
-                                // ExternalLinkRow uses.
-                                Icon(
-                                    imageVector = Icons.AutoMirrored.Rounded.OpenInNew,
-                                    contentDescription = null,
-                                    tint = MaterialTheme.colorScheme.onSurfaceVariant
-                                )
-                            }
-                        )
-                    }
+                    LanguageRow(position = SegmentPosition.Last)
                 }
             }
 
@@ -178,7 +144,7 @@ fun SettingsScreen(
                 SectionHeader(stringResource(R.string.settings_section_notes))
                 SegmentedGroup {
                     SwitchSettingsRow(
-                        position = SegmentPosition.Single,
+                        position = SegmentPosition.First,
                         title = stringResource(R.string.settings_pin_default_title),
                         checked = defaultPin,
                         onCheckedChange = viewModel::setDefaultPin,
@@ -191,6 +157,14 @@ fun SettingsScreen(
                             }
                         ),
                         enabled = notificationsEnabled
+                    )
+                    SwitchSettingsRow(
+                        position = SegmentPosition.Last,
+                        title = stringResource(R.string.settings_quick_note_title),
+                        checked = quickNoteOnLaunch,
+                        onCheckedChange = viewModel::setQuickNoteOnLaunch,
+                        icon = Icons.Rounded.EditNote,
+                        subtitle = stringResource(R.string.settings_quick_note_subtitle)
                     )
                 }
             }
@@ -225,6 +199,30 @@ fun SettingsScreen(
             }
         }
     }
+}
+
+/**
+ * The app's language: "System default", then each translation named in its own language.
+ *
+ * Picking one recreates the Activity, which reads the selection again. See [AppLanguage].
+ */
+@Composable
+private fun LanguageRow(position: SegmentPosition) {
+    val context = LocalContext.current
+    val activity = remember(context) { context.findActivity() }
+    val tags = remember { AppLanguage.tags(context) }
+    val selected = remember { AppLanguage.current(context) }
+    val systemDefault = stringResource(R.string.settings_language_system)
+    PickerSettingsRow(
+        position = position,
+        title = stringResource(R.string.settings_language_title),
+        options = listOf<String?>(null) + tags,
+        optionLabel = { tag -> tag?.let(AppLanguage::displayName) ?: systemDefault },
+        selected = selected,
+        onSelect = { tag -> activity?.let { AppLanguage.select(it, tag) } },
+        icon = Icons.Rounded.Language,
+        selectedDescription = stringResource(R.string.settings_option_selected)
+    )
 }
 
 /**

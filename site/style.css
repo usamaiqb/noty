@@ -1,0 +1,260 @@
+/*
+  Styles for every page of the site. The page is built from the app's own parts: its Material 3
+  palette (ui/theme/Color.kt), its connected note cards and settings rows (ExpressiveSegments.kt:
+  24px outer corners, 4px inner corners, 2px gaps), and a notification shade.
+*/
+:root {
+  --surface: #f7fbf1;
+  --container: #eceee6;
+  --container-low: #f1f5ec;
+  --container-high: #e6e9e0;
+  --text: #191d17;
+  --muted: #424940;
+  --outline: #c2c9bd;
+  --primary: #3b6939;
+  --on-primary: #ffffff;
+  --primary-container: #bcf0b4;
+  --on-primary-container: #235024;
+  --secondary-container: #d5e8cf;
+  --on-secondary-container: #3b4b38;
+  --tertiary-container: #bcebf0;
+  --on-tertiary-container: #1f4d52;
+  --card: #ffffff;
+  --shade: #e6e9e0;
+  --tile-on: #bcf0b4;
+  --tile-off: #d5dbd0;
+  --shadow: 0 1px 2px rgb(25 29 23 / 8%), 0 16px 48px rgb(25 29 23 / 14%);
+  --outer: 24px;
+  --inner: 4px;
+  --gap: 2px;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --surface: #10140f;
+    --container: #1d211b;
+    --container-low: #191d17;
+    --container-high: #272b25;
+    --text: #e0e4db;
+    --muted: #c2c9bd;
+    --outline: #42493f;
+    --primary: #a1d39a;
+    --on-primary: #0a390f;
+    --primary-container: #235024;
+    --on-primary-container: #bcf0b4;
+    --secondary-container: #3b4b38;
+    --on-secondary-container: #d5e8cf;
+    --tertiary-container: #1f4d52;
+    --on-tertiary-container: #bcebf0;
+    --card: #272b25;
+    --shade: #1d211b;
+    --tile-on: #235024;
+    --tile-off: #323630;
+    --shadow: 0 1px 2px rgb(0 0 0 / 40%), 0 16px 48px rgb(0 0 0 / 50%);
+  }
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--surface);
+  color: var(--text);
+  font: 17px/1.55 "Segoe UI", Roboto, "Helvetica Neue", system-ui, sans-serif;
+}
+a { color: var(--primary); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.wrap { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+.icon { width: 24px; height: 24px; fill: currentColor; flex: none; }
+.sprite { display: none; }
+
+/* ── Top bar, like the app's ─────────────────────────────────────────── */
+header .wrap { display: flex; align-items: center; justify-content: space-between; height: 72px; }
+.brand { display: flex; align-items: center; gap: 12px; color: var(--text); font-weight: 600; font-size: 20px; }
+.brand:hover { text-decoration: none; }
+.brand img { width: 36px; height: 36px; border-radius: 10px; }
+header nav { display: flex; gap: 4px; }
+header nav a {
+  color: var(--muted); font-size: 15px; font-weight: 500;
+  padding: 8px 14px; border-radius: 999px;
+}
+header nav a:hover { background: var(--container-high); color: var(--text); text-decoration: none; }
+
+/* ── Buttons: the New Note FAB, and a tonal one ───────────────────────── */
+.cta { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.fab {
+  display: inline-flex; align-items: center; gap: 12px;
+  padding: 0 24px 0 18px; height: 60px; border-radius: 18px; border: 0;
+  background: var(--primary-container); color: var(--on-primary-container);
+  font: 600 17px/1 inherit; font-family: inherit; cursor: pointer;
+  box-shadow: 0 2px 4px rgb(25 29 23 / 12%), 0 8px 20px rgb(25 29 23 / 12%);
+}
+.fab:hover { text-decoration: none; filter: brightness(0.97); }
+.tonal {
+  display: inline-flex; align-items: center; height: 48px; padding: 0 22px;
+  border-radius: 999px; background: var(--container-high); color: var(--text);
+  font-weight: 600; font-size: 16px;
+}
+.tonal:hover { text-decoration: none; background: var(--outline); }
+.meta { margin: 18px 0 0; font-size: 14px; color: var(--muted); }
+
+/* ── Hero ─────────────────────────────────────────────────────────────── */
+.hero { display: grid; grid-template-columns: 1fr 420px; gap: 64px; align-items: center; padding-top: 40px; }
+.hero h1 { font-size: clamp(36px, 5.6vw, 60px); line-height: 1.05; letter-spacing: -0.025em; margin: 0 0 20px; }
+.hero h1 em { font-style: normal; color: var(--primary); }
+.lede { font-size: clamp(17px, 2.1vw, 20px); color: var(--muted); margin: 0 0 32px; max-width: 32em; }
+
+/* The notification shade, pulled down from above. */
+.device { position: relative; }
+.shade {
+  background: var(--shade); border-radius: 0 0 36px 36px; padding: 18px 16px 14px;
+  box-shadow: var(--shadow); position: relative;
+}
+.shade::before {
+  /* The shade continues above the fold of the card. */
+  content: ""; position: absolute; left: 0; right: 0; top: -24px; height: 24px;
+  background: linear-gradient(to bottom, transparent, var(--shade));
+}
+.status { display: flex; justify-content: space-between; align-items: baseline; padding: 0 8px 14px; }
+.clock { font-size: 34px; font-weight: 400; letter-spacing: -0.01em; }
+.date { font-size: 14px; color: var(--muted); }
+.tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 14px; }
+.tile {
+  display: flex; align-items: center; gap: 10px; height: 52px; padding: 0 16px;
+  border-radius: 999px; background: var(--tile-off); color: var(--text); font-size: 14px; font-weight: 500;
+}
+.tile.on { background: var(--tile-on); color: var(--on-primary-container); }
+.tile .icon { width: 20px; height: 20px; }
+.notifs { display: grid; gap: var(--gap); min-height: 120px; }
+.notif {
+  background: var(--card); border-radius: var(--inner); padding: 14px 18px 10px;
+  transform-origin: top;
+}
+.notif:first-child { border-top-left-radius: var(--outer); border-top-right-radius: var(--outer); }
+.notif:last-child { border-bottom-left-radius: var(--outer); border-bottom-right-radius: var(--outer); }
+.notif.enter { animation: drop 360ms cubic-bezier(0.2, 0, 0, 1); }
+.notif.leave { animation: lift 220ms ease-in forwards; }
+@keyframes drop { from { opacity: 0; transform: translateY(-14px) scaleY(0.9); } }
+@keyframes lift { to { opacity: 0; transform: translateX(40px); } }
+.notif-head { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); }
+.ny {
+  width: 22px; height: 22px; border-radius: 50%; background: var(--primary); color: var(--on-primary);
+  display: grid; place-items: center; flex: none;
+}
+.ny svg { width: 16px; height: 16px; fill: currentColor; }
+.notif-title { font-weight: 600; font-size: 16px; margin: 6px 0 0; overflow-wrap: anywhere; }
+.notif-text { font-size: 14px; color: var(--muted); margin: 1px 0 0; overflow-wrap: anywhere; }
+.notif-actions { display: flex; gap: 4px; margin: 6px 0 0 -10px; }
+.notif-actions button {
+  border: 0; background: none; color: var(--primary); font: 600 14px inherit; font-family: inherit;
+  padding: 8px 10px; border-radius: 999px; cursor: pointer;
+}
+.notif-actions button:hover { background: var(--container-high); }
+.empty { text-align: center; color: var(--muted); font-size: 14px; padding: 40px 0; margin: 0; }
+.handle { width: 36px; height: 4px; border-radius: 2px; background: var(--muted); opacity: 0.4; margin: 14px auto 0; }
+
+/* Write a note: it drops into the shade. */
+.try { margin-top: 22px; }
+.try label { display: block; font-size: 14px; font-weight: 600; color: var(--primary); margin: 0 0 8px 8px; }
+.try-row { display: flex; gap: 10px; }
+.try input {
+  flex: 1; min-width: 0; height: 56px; padding: 0 20px; border-radius: 16px;
+  border: 1px solid var(--outline); background: var(--container-low); color: var(--text);
+  font: inherit; font-size: 16px;
+}
+.try input:focus { outline: 2px solid var(--primary); outline-offset: -1px; }
+.try .fab { height: 56px; padding: 0 22px 0 16px; border-radius: 16px; }
+
+/* ── Sections ─────────────────────────────────────────────────────────── */
+section { padding: 104px 0 0; }
+.kicker { font-size: 15px; font-weight: 600; color: var(--primary); margin: 0 0 8px; }
+section h2 { font-size: clamp(28px, 3.6vw, 38px); letter-spacing: -0.015em; line-height: 1.15; margin: 0 0 12px; }
+.sub { color: var(--muted); margin: 0 0 40px; max-width: 38em; }
+
+/* Note cards, connected in groups, under the app's own list headers. */
+.lists { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 32px; align-items: start; }
+.list-head { font-size: 15px; font-weight: 600; color: var(--primary); margin: 0 0 10px 30px; }
+.group { display: grid; gap: var(--gap); margin: 0 0 20px; padding: 0; list-style: none; }
+.group > * { background: var(--container); border-radius: var(--inner); }
+.group > :first-child { border-top-left-radius: var(--outer); border-top-right-radius: var(--outer); }
+.group > :last-child { border-bottom-left-radius: var(--outer); border-bottom-right-radius: var(--outer); }
+.note { display: flex; gap: 18px; align-items: center; padding: 18px 22px; }
+.chip {
+  width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; flex: none;
+  background: var(--secondary-container); color: var(--on-secondary-container);
+}
+.chip.pinned { background: var(--primary-container); color: var(--on-primary-container); }
+.chip.scheduled { background: var(--tertiary-container); color: var(--on-tertiary-container); }
+.note h3 { font-size: 17px; margin: 0 0 2px; }
+.note p { margin: 0; color: var(--muted); font-size: 15.5px; }
+.note .when { display: flex; align-items: center; gap: 6px; margin-top: 6px; color: var(--primary); font-size: 14px; }
+.note .when .icon { width: 16px; height: 16px; }
+
+/* Screenshots */
+.shots { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+.shots figure { margin: 0; }
+.shots img {
+  display: block; width: 100%; height: auto; border-radius: 22px;
+  border: 1px solid var(--outline); box-shadow: var(--shadow);
+}
+.shots figcaption { text-align: center; font-size: 14px; color: var(--muted); margin-top: 12px; }
+
+/* Settings rows, as in the app's Settings screen. */
+.rows-wrap { max-width: 760px; }
+.row { display: flex; align-items: center; gap: 18px; padding: 18px 22px; color: var(--text); }
+a.row:hover { text-decoration: none; background: var(--container-high); }
+.row .lead { color: var(--muted); }
+.row .body { flex: 1; min-width: 0; }
+.row .title { font-weight: 600; font-size: 17px; }
+.row .subtitle { color: var(--muted); font-size: 15px; }
+.row .subtitle ol { margin: 6px 0 0; padding-left: 1.2em; }
+.row .trail { color: var(--muted); width: 20px; height: 20px; }
+.badge {
+  display: inline-block; margin-left: 8px; padding: 2px 10px; border-radius: 999px; vertical-align: 2px;
+  background: var(--primary-container); color: var(--on-primary-container); font-size: 12px; font-weight: 600;
+}
+.note-link { margin: 18px 0 0 22px; font-size: 15px; color: var(--muted); }
+
+.final { text-align: center; padding-top: 120px; }
+.final h2 { font-size: clamp(28px, 3.6vw, 38px); margin: 0 0 28px; }
+.final .cta { justify-content: center; }
+
+footer { margin-top: 112px; padding: 28px 0 40px; color: var(--muted); font-size: 14px; background: var(--container-low); }
+footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; }
+footer a { color: inherit; text-decoration: underline; }
+
+@media (max-width: 900px) {
+  .hero { grid-template-columns: 1fr; gap: 48px; }
+  .device { max-width: 440px; width: 100%; margin: 0 auto; }
+  .lists { grid-template-columns: 1fr; }
+  .shots { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 560px) {
+  header nav a.hide-sm { display: none; }
+  .hero { padding-top: 16px; }
+  section { padding-top: 72px; }
+  .note, .row { padding: 16px 18px; gap: 14px; }
+  .chip { width: 44px; height: 44px; }
+  .shots { gap: 12px; }
+  .shots img { border-radius: 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .notif.enter, .notif.leave { animation: none; }
+}
+
+/* ── The privacy policy, as an open note in the editor ─────────────────── */
+.editor-bar { display: flex; align-items: center; gap: 8px; height: 72px; }
+.editor-bar a {
+  display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; color: var(--text);
+}
+.editor-bar a:hover { background: var(--container-high); }
+.editor-bar span { font-size: 22px; }
+.paper { max-width: 760px; background: var(--container-low); border-radius: var(--outer); padding: 8px 36px 36px; margin-top: 8px; }
+.prose h1 { font-size: clamp(30px, 4.4vw, 40px); line-height: 1.15; letter-spacing: -0.02em; margin: 24px 0 12px; }
+.prose h2 { font-size: 23px; line-height: 1.25; margin: 36px 0 10px; }
+.prose h3 { font-size: 18px; margin: 26px 0 8px; }
+.prose ul { padding-left: 1.2em; }
+.prose li { margin: 6px 0; }
+.prose table { width: 100%; border-collapse: collapse; font-size: 15.5px; margin: 12px 0; }
+.prose th, .prose td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--outline); vertical-align: top; }
+@media (max-width: 560px) { .paper { padding: 4px 18px 24px; } }

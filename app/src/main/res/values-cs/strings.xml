@@ -107,9 +107,12 @@
     <string name="settings_dynamic_color_title">Použít dynamické barvy</string>
     <string name="settings_dynamic_color_subtitle">Nastavit barvu aplikace podle pozadí</string>
     <string name="settings_language_title">Jazyk</string>
-    <string name="settings_language_subtitle">Vyberte jazyk, který má Noty používat</string>
+    <string name="settings_language_system">Výchozí jazyk systému</string>
+    <string name="settings_option_selected">Vybráno</string>
     <string name="settings_pin_default_title">Ve výchozím nastavení připnout nové poznámky</string>
     <string name="settings_pin_default_subtitle">Nové poznámky se zpočátku zobrazují jako připnuté oznámení</string>
+    <string name="settings_quick_note_title">Při spuštění otevřít novou poznámku</string>
+    <string name="settings_quick_note_subtitle">Začněte psát hned po otevření aplikace</string>
     <!-- Prefixes the version read off the installed package. Quoted so aapt keeps the
          trailing space; the shared rememberAppVersionLabel() concatenates rather than
          formatting, so the space has to live here. -->

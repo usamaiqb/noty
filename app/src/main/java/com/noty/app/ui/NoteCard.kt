@@ -1,5 +1,6 @@
 package com.noty.app.ui
 
+import androidx.annotation.StringRes
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
@@ -98,15 +99,20 @@ fun NoteCard(
                         haptics.confirm()
                         onEditClick()
                     },
-                    // Long-press is the shortcut for Noty's main action. The ⋮ menu already
-                    // offers the same choices, and a second long-press reverses it.
+                    // Long-press is the shortcut for Noty's main action, and a second
+                    // long-press reverses it. Not on a scheduled note: pinning it drops the
+                    // time for good, so there it opens the ⋮ menu and leaves that to a
+                    // labelled choice.
                     onLongClick = {
-                        if (pinBlocked) haptics.reject() else haptics.toggle(on = !note.isPinned)
-                        onPinClick()
+                        if (note.isScheduled) {
+                            haptics.open()
+                            menuExpanded = true
+                        } else {
+                            if (pinBlocked) haptics.reject() else haptics.toggle(on = !note.isPinned)
+                            onPinClick()
+                        }
                     },
-                    onLongClickLabel = stringResource(
-                        if (note.isPinned) R.string.cd_unpin_note else R.string.cd_pin_note
-                    )
+                    onLongClickLabel = stringResource(longPressLabel(note))
                 )
                 .padding(horizontal = 16.dp, vertical = 12.dp)
         ) {
@@ -248,6 +254,14 @@ fun NoteCard(
             }
         }
     }
+}
+
+/** What long-pressing the card does, for TalkBack: it matches the card's onLongClick. */
+@StringRes
+private fun longPressLabel(note: Note): Int = when {
+    note.isScheduled -> R.string.cd_more_options
+    note.isPinned -> R.string.cd_unpin_note
+    else -> R.string.cd_pin_note
 }
 
 /** What a card's leading icon says about the note. */
