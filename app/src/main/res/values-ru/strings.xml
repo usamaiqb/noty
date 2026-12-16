@@ -1,0 +1,155 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<resources>
+
+    <!-- App -->
+    <string name="app_tagline">Простые заметки, закреплённые в уведомлениях.</string>
+
+    <!-- Actions reused across screens -->
+    <string name="action_save">Сохранить</string>
+    <string name="action_update">Обновить</string>
+    <string name="action_cancel">Отмена</string>
+    <string name="action_next">Далее</string>
+    <string name="action_ok">ОК</string>
+    <string name="action_delete">Удалить</string>
+    <string name="action_pin">Закрепить</string>
+    <string name="action_unpin">Открепить</string>
+    <string name="action_open_settings">Открыть настройки</string>
+    <string name="action_not_now">Не сейчас</string>
+    <string name="action_discard">Не сохранять</string>
+    <string name="action_keep_editing">Продолжить</string>
+
+    <!-- Note list -->
+    <string name="home_new_note">Новая заметка</string>
+    <string name="home_section_pinned">Закреплённые</string>
+    <string name="home_section_others">Остальные</string>
+    <string name="home_empty_title">Заметок пока нет</string>
+    <string name="home_empty_subtitle">Нажмите «+ Новая заметка», чтобы создать первую запись</string>
+
+    <!-- Search -->
+    <string name="search_placeholder">Поиск заметок</string>
+    <string name="search_empty_title">По запросу «%1$s» ничего не найдено</string>
+    <string name="search_empty_subtitle">Попробуйте изменить поисковый запрос</string>
+
+    <!-- Add / edit sheet -->
+    <string name="sheet_title_new">Новая заметка</string>
+    <string name="sheet_title_edit">Изменить заметку</string>
+    <string name="sheet_pin_note">Закрепить заметку</string>
+    <string name="sheet_label_title">Заголовок</string>
+    <string name="sheet_label_description">Описание (необязательно)</string>
+    <string name="sheet_error_title_required">Введите заголовок</string>
+
+    <!-- Delete confirmation -->
+    <string name="delete_dialog_title">Удалить эту заметку?</string>
+    <string name="delete_dialog_message">Вы уверены, что хотите удалить «%1$s»?</string>
+
+    <!-- Closing the note sheet with unsaved changes -->
+    <string name="discard_dialog_title_new">Отменить создание заметки?</string>
+    <string name="discard_dialog_title_edit">Отменить изменения?</string>
+
+    <!-- Scheduling: pin a note later -->
+    <!-- The editor's Pin menu: when the note gets pinned, one choice of three -->
+    <string name="pin_choice_off">Не закреплять</string>
+    <string name="pin_choice_now">Закрепить сейчас</string>
+    <string name="pin_choice_later">Закрепить позже…</string>
+    <string name="pin_choice_later_at">Закрепить позже · %1$s</string>
+    <!-- A scheduled time, on the note card and in the editor -->
+    <string name="schedule_today">Сегодня, %1$s</string>
+    <string name="schedule_tomorrow">Завтра, %1$s</string>
+    <string name="cd_pin_options">Параметры закрепления</string>
+    <string name="reminder_permission_title">Разрешить будильники и напоминания</string>
+    <string name="schedule_permission_message">Приложению Noty нужно разрешение «Будильники и напоминания», чтобы закреплять заметку ровно в указанную минуту. Без него Android может задерживать уведомление на 10 минут и дольше, поэтому планирование отключено.</string>
+    <string name="reminder_time_dialog_title">Установить время</string>
+    <string name="reminder_time_in_past">Это время уже прошло. Выберите более позднее время.</string>
+
+    <!-- Notifications off: pinning can't work, so the app says so wherever it matters -->
+    <string name="notifications_off_banner">Уведомления отключены, поэтому Noty не может показывать заметки в строке состояния.</string>
+    <string name="notifications_turn_on">Включить</string>
+    <string name="notifications_off_dialog_title">Включите уведомления</string>
+    <string name="notifications_off_dialog_message">Noty закрепляет заметки в строке состояния в виде уведомлений. Пока уведомления отключены, закреплять заметки невозможно.</string>
+
+    <!-- Messages for actions that didn't go through -->
+    <string name="message_save_failed">Не удалось сохранить заметку</string>
+    <string name="message_update_failed">Не удалось обновить заметку</string>
+    <string name="message_delete_failed">Не удалось удалить заметку</string>
+    <string name="message_schedule_needs_permission">Заметка сохранена без расписания: разрешение на будильники и напоминания отключено</string>
+    <string name="message_schedule_time_passed">Заметка сохранена без расписания: указанное время уже прошло</string>
+    <string name="message_export_failed">Не удалось экспортировать заметки</string>
+    <string name="message_import_failed">Не удалось импортировать этот файл</string>
+    <string name="message_import_not_a_backup">Этот файл не является резервной копией Noty</string>
+    <string name="message_import_newer_version">Эта резервная копия создана в более новой версии Noty. Обновите приложение для импорта.</string>
+    <string name="message_import_nothing_new">Нечего импортировать: все заметки из этой копии уже добавлены</string>
+    <plurals name="message_exported">
+        <item quantity="one">Экспортирована %d заметка</item>
+        <item quantity="few">Экспортировано %d заметки</item>
+        <item quantity="many">Экспортировано %d заметок</item>
+        <item quantity="other">Экспортировано %d заметки</item>
+    </plurals>
+    <plurals name="message_imported">
+        <item quantity="one">Импортирована %d заметка</item>
+        <item quantity="few">Импортировано %d заметки</item>
+        <item quantity="many">Импортировано %d заметок</item>
+        <item quantity="other">Импортировано %d заметки</item>
+    </plurals>
+
+    <!-- Settings -->
+    <string name="settings_title">Настройки</string>
+    <string name="settings_pin_default_needs_notifications">Требуется включить уведомления</string>
+    <string name="settings_section_appearance">Внешний вид</string>
+    <string name="settings_section_notes">Заметки</string>
+    <string name="settings_section_about">О приложении</string>
+    <string name="settings_section_backup">Резервное копирование</string>
+    <string name="settings_export_title">Экспорт заметок</string>
+    <string name="settings_export_subtitle">Сохранить все заметки в файл</string>
+    <string name="settings_import_title">Импорт заметок</string>
+    <string name="settings_import_subtitle">Добавить заметки из резервной копии Noty. Существующие заметки сохранятся.</string>
+    <string name="settings_theme_title">Тема приложения</string>
+    <string name="settings_theme_subtitle">Общее оформление интерфейса</string>
+    <string name="settings_dynamic_color_title">Динамические цвета</string>
+    <string name="settings_dynamic_color_subtitle">Подбирать оттенки под ваши обои</string>
+    <string name="settings_language_title">Язык</string>
+    <string name="settings_language_system">Как в системе</string>
+    <string name="settings_option_selected">Выбрано</string>
+    <string name="settings_pin_default_title">Закреплять новые заметки по умолчанию</string>
+    <string name="settings_pin_default_subtitle">Новые заметки сразу появляются в уведомлениях</string>
+    <string name="settings_quick_note_title">Открывать новую заметку при запуске</string>
+    <string name="settings_quick_note_subtitle">Начинайте ввод сразу после открытия Noty</string>
+    <!-- Prefixes the version read off the installed package. Quoted so aapt keeps the
+         trailing space; the shared rememberAppVersionLabel() concatenates rather than
+         formatting, so the space has to live here. -->
+    <string name="settings_version_prefix">"Версия "</string>
+    <string name="settings_version_unknown_name">неизвестна</string>
+
+    <!-- Theme picker -->
+    <string name="theme_system">Системная</string>
+    <string name="theme_light">Светлая</string>
+    <string name="theme_dark">Тёмная</string>
+
+    <!-- Notification channels, shown in system settings -->
+    <string name="channel_notes_name">Закреплённые заметки</string>
+    <string name="channel_notes_description">Отображает активные заметки</string>
+    <string name="channel_service_name">Служба Noty</string>
+    <string name="channel_service_description">Фоновая служба для поддержания заметок</string>
+    <string name="channel_scheduled_name">Запланированные заметки</string>
+    <string name="channel_scheduled_description">Оповещения при закреплении запланированной заметки</string>
+
+    <!-- Foreground service notification -->
+    <string name="service_notification_text">Поддержание видимости ваших заметок</string>
+
+    <!-- Quick Settings tile -->
+    <string name="tile_add_note">Быстрая заметка</string>
+    <string name="tile_subtitle">Нажмите, чтобы добавить</string>
+
+    <!-- Accessibility -->
+    <string name="cd_search_notes">Поиск заметок</string>
+    <string name="cd_settings">Настройки</string>
+    <string name="cd_back">Назад</string>
+    <string name="cd_close_editor">Закрыть</string>
+    <string name="cd_close_search">Закрыть поиск</string>
+    <string name="cd_clear_search">Очистить поиск</string>
+    <string name="cd_more_options">Ещё</string>
+    <string name="cd_scheduled">Запланировано</string>
+    <string name="cd_remove_schedule">Удалить расписание</string>
+    <string name="cd_pin_note">Закрепить заметку</string>
+    <string name="cd_unpin_note">Открепить заметку</string>
+
+</resources>
