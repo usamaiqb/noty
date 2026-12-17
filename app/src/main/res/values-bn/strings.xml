@@ -1,0 +1,145 @@
+<resources>
+
+    <!-- App -->
+    <string name="app_tagline">সহজ নোট, আপনার নোটিফিকেশনে পিন করা।</string>
+
+    <!-- Actions reused across screens -->
+    <string name="action_save">সংরক্ষণ করুন</string>
+    <string name="action_update">হালনাগাদ করুন</string>
+    <string name="action_cancel">বাতিল করুন</string>
+    <string name="action_next">পরবর্তী</string>
+    <string name="action_ok">ঠিক আছে</string>
+    <string name="action_delete">মুছে ফেলুন</string>
+    <string name="action_pin">পিন করুন</string>
+    <string name="action_unpin">পিন সরান</string>
+    <string name="action_open_settings">সেটিংস খুলুন</string>
+    <string name="action_not_now">এখন নয়</string>
+    <string name="action_discard">বাদ দিন</string>
+    <string name="action_keep_editing">সম্পাদনা চালিয়ে যান</string>
+
+    <!-- Note list -->
+    <string name="home_new_note">নতুন নোট</string>
+    <string name="home_section_pinned">পিন করা</string>
+    <string name="home_section_others">অন্যান্য</string>
+    <string name="home_empty_title">এখনো কোনো নোট নেই</string>
+    <string name="home_empty_subtitle">প্রথম নোট তৈরি করতে + নতুন নোট-এ ট্যাপ করুন</string>
+
+    <!-- Search -->
+    <string name="search_placeholder">নোট খুঁজুন</string>
+    <string name="search_empty_title">\"%1$s\"-এর জন্য কোনো ফলাফল নেই</string>
+    <string name="search_empty_subtitle">অন্য কোনো শব্দ দিয়ে খুঁজে দেখুন</string>
+
+    <!-- Add / edit sheet -->
+    <string name="sheet_title_new">নতুন নোট</string>
+    <string name="sheet_title_edit">নোট সম্পাদনা করুন</string>
+    <string name="sheet_pin_note">নোট পিন করুন</string>
+    <string name="sheet_label_title">নোটের শিরোনাম</string>
+    <string name="sheet_label_description">বিবরণ (ঐচ্ছিক)</string>
+    <string name="sheet_error_title_required">শিরোনাম আবশ্যক</string>
+
+    <!-- Delete confirmation -->
+    <string name="delete_dialog_title">এই নোটটি মুছে ফেলবেন?</string>
+    <string name="delete_dialog_message">আপনি কি নিশ্চিত যে \'%1$s\' মুছে ফেলতে চান?</string>
+
+    <!-- Closing the note sheet with unsaved changes -->
+    <string name="discard_dialog_title_new">এই নোটটি বাদ দেবেন?</string>
+    <string name="discard_dialog_title_edit">পরিবর্তনগুলো বাদ দেবেন?</string>
+
+    <!-- Scheduling: pin a note later -->
+    <string name="pin_choice_off">পিন করবেন না</string>
+    <string name="pin_choice_now">এখনই পিন করুন</string>
+    <string name="pin_choice_later">পরে পিন করুন…</string>
+    <string name="pin_choice_later_at">পরে পিন করুন · %1$s</string>
+    <string name="schedule_today">আজ, %1$s</string>
+    <string name="schedule_tomorrow">আগামীকাল, %1$s</string>
+    <string name="cd_pin_options">পিনের বিকল্প</string>
+    <string name="reminder_permission_title">অ্যালার্ম ও রিমাইন্ডারের অনুমতি দিন</string>
+    <string name="schedule_permission_message">আপনার বেছে নেওয়া ঠিক মিনিটে নোটটি পিন করতে Noty-র \"অ্যালার্ম ও রিমাইন্ডার\" অনুমতি দরকার। এটি ছাড়া Android পিন করা ১০ মিনিট বা তার বেশি পিছিয়ে দিতে পারে, তাই সময়সূচি বন্ধ থাকে।</string>
+    <string name="reminder_time_dialog_title">সময় নির্ধারণ করুন</string>
+    <string name="reminder_time_in_past">ওই সময় ইতিমধ্যে পেরিয়ে গেছে। পরের কোনো সময় বেছে নিন।</string>
+
+    <!-- Notifications off -->
+    <string name="notifications_off_banner">নোটিফিকেশন বন্ধ আছে, তাই Noty স্ট্যাটাস বারে আপনার নোট দেখাতে পারছে না।</string>
+    <string name="notifications_turn_on">চালু করুন</string>
+    <string name="notifications_off_dialog_title">নোটিফিকেশন চালু করুন</string>
+    <string name="notifications_off_dialog_message">Noty নোটিফিকেশন হিসেবে নোট স্ট্যাটাস বারে পিন করে। নোটিফিকেশন বন্ধ থাকলে নোট পিন করা যায় না।</string>
+
+    <!-- Messages for actions that didn't go through -->
+    <string name="message_save_failed">নোটটি সংরক্ষণ করা যায়নি</string>
+    <string name="message_update_failed">নোটটি হালনাগাদ করা যায়নি</string>
+    <string name="message_delete_failed">নোটটি মুছে ফেলা যায়নি</string>
+    <string name="message_schedule_needs_permission">সময়সূচি ছাড়াই নোট সংরক্ষিত হয়েছে: অ্যালার্ম ও রিমাইন্ডারের অনুমতি বন্ধ আছে</string>
+    <string name="message_schedule_time_passed">সময়সূচি ছাড়াই নোট সংরক্ষিত হয়েছে: ওই সময় ইতিমধ্যে পেরিয়ে গেছে</string>
+    <string name="message_export_failed">আপনার নোট রপ্তানি করা যায়নি</string>
+    <string name="message_import_failed">ওই ফাইলটি আমদানি করা যায়নি</string>
+    <string name="message_import_not_a_backup">ওই ফাইলটি Noty-র ব্যাকআপ নয়</string>
+    <string name="message_import_newer_version">ওই ব্যাকআপটি Noty-র নতুন সংস্করণের। আমদানি করতে অ্যাপটি হালনাগাদ করুন।</string>
+    <string name="message_import_nothing_new">আমদানি করার মতো কিছু নেই: ওই ব্যাকআপের প্রতিটি নোট ইতিমধ্যে এখানে আছে</string>
+    <plurals name="message_exported">
+        <item quantity="one">%dটি নোট রপ্তানি করা হয়েছে</item>
+        <item quantity="other">%dটি নোট রপ্তানি করা হয়েছে</item>
+    </plurals>
+    <plurals name="message_imported">
+        <item quantity="one">%dটি নোট আমদানি করা হয়েছে</item>
+        <item quantity="other">%dটি নোট আমদানি করা হয়েছে</item>
+    </plurals>
+
+    <!-- Settings -->
+    <string name="settings_title">সেটিংস</string>
+    <string name="settings_pin_default_needs_notifications">নোটিফিকেশন চালু থাকা দরকার</string>
+    <string name="settings_section_appearance">চেহারা</string>
+    <string name="settings_section_notes">নোট</string>
+    <string name="settings_section_about">সম্পর্কে</string>
+    <string name="settings_section_backup">ব্যাকআপ</string>
+    <string name="settings_export_title">নোট রপ্তানি করুন</string>
+    <string name="settings_export_subtitle">সব নোট একটি ফাইলে সংরক্ষণ করুন</string>
+    <string name="settings_import_title">নোট আমদানি করুন</string>
+    <string name="settings_import_subtitle">Noty ব্যাকআপ থেকে নোট যোগ করুন। ইতিমধ্যে থাকা নোটগুলো থেকে যাবে।</string>
+    <string name="settings_theme_title">অ্যাপের থিম</string>
+    <string name="settings_theme_subtitle">অ্যাপের সামগ্রিক চেহারা</string>
+    <string name="settings_dynamic_color_title">ডায়নামিক রঙ ব্যবহার করুন</string>
+    <string name="settings_dynamic_color_subtitle">ওয়ালপেপার থেকে অ্যাপে রঙের ছোঁয়া দিন</string>
+    <string name="settings_language_title">ভাষা</string>
+    <string name="settings_language_system">সিস্টেমের ডিফল্ট</string>
+    <string name="settings_option_selected">নির্বাচিত</string>
+    <string name="settings_pin_default_title">নতুন নোট ডিফল্টভাবে পিন করুন</string>
+    <string name="settings_pin_default_subtitle">নতুন নোট নোটিফিকেশন হিসেবে পিন হয়ে শুরু হয়</string>
+    <string name="settings_quick_note_title">চালু হলেই নতুন নোট খুলুন</string>
+    <string name="settings_quick_note_subtitle">Noty খুললেই লেখা শুরু করুন</string>
+    <string name="settings_version_prefix">"সংস্করণ "</string>
+    <string name="settings_version_unknown_name">অজানা</string>
+
+    <!-- Theme picker -->
+    <string name="theme_system">সিস্টেম</string>
+    <string name="theme_light">হালকা</string>
+    <string name="theme_dark">গাঢ়</string>
+
+    <!-- Notification channels, shown in system settings -->
+    <string name="channel_notes_name">স্থায়ী নোট</string>
+    <string name="channel_notes_description">আপনার সক্রিয় নোটগুলো দেখায়</string>
+    <string name="channel_service_name">Noty সার্ভিস</string>
+    <string name="channel_service_description">নোট পর্যবেক্ষণের ব্যাকগ্রাউন্ড সার্ভিস</string>
+    <string name="channel_scheduled_name">সময়সূচিবদ্ধ নোট</string>
+    <string name="channel_scheduled_description">সময়সূচিবদ্ধ নোট পিন হলে সতর্ক করে</string>
+
+    <!-- Foreground service notification -->
+    <string name="service_notification_text">আপনার নোটগুলো দৃশ্যমান রাখা হচ্ছে</string>
+
+    <!-- Quick Settings tile -->
+    <string name="tile_add_note">দ্রুত নোট</string>
+    <string name="tile_subtitle">যোগ করতে ট্যাপ করুন</string>
+
+    <!-- Accessibility -->
+    <string name="cd_search_notes">নোট খুঁজুন</string>
+    <string name="cd_settings">সেটিংস</string>
+    <string name="cd_back">পেছনে</string>
+    <string name="cd_close_editor">বন্ধ করুন</string>
+    <string name="cd_close_search">খোঁজা বন্ধ করুন</string>
+    <string name="cd_clear_search">খোঁজা মুছুন</string>
+    <string name="cd_more_options">আরও বিকল্প</string>
+    <string name="cd_scheduled">সময়সূচিবদ্ধ</string>
+    <string name="cd_remove_schedule">সময়সূচি সরান</string>
+    <string name="cd_pin_note">নোট পিন করুন</string>
+    <string name="cd_unpin_note">নোটের পিন সরান</string>
+
+</resources>
