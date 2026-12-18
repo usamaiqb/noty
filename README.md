@@ -99,9 +99,11 @@ The APK is written to `app/build/outputs/apk/debug/`. See [CHANGELOG.md](CHANGEL
 | Language | Progress |
 | --- | --- |
 | English | ████████████ 100% (source) |
+| বাংলা | ████████████ 100% |
 | Čeština | ████████████ 100% |
 | Deutsch | ███████████░ 95% |
 | Español | ███████████░ 95% |
+| Русский | ████████████ 100% |
 | 中文 (中国) | ████████████ 100% |
 <!-- translations:end -->
 
