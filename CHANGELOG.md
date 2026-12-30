@@ -1,3 +1,12 @@
+## [1.0.10] - 2026-12-23
+
+### Added
+- Russian translation, contributed by xqx404-dot (#130)
+- Bengali translation, contributed by XD4RK-W4RR10R (#132)
+
+### Changed
+- Updated `ruby/setup-ruby` to 1.349.0 in the Google Play workflows (#128)
+
 ## [1.0.9] - 2026-12-09
 
 ### Added
